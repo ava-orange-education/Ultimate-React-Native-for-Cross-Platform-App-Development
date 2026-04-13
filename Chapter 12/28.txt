@@ -1,0 +1,20 @@
+import React, { useState } from 'react';
+import { TouchableOpacity, Text } from 'react-native';
+
+
+export default function SelectableOption() {
+  const [selected, setSelected] = useState(false);
+
+
+  return (
+    <TouchableOpacity
+      accessible={true}
+      accessibilityLabel="Credit card payment option"
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked: selected }}
+      onPress={() => setSelected(!selected)}
+    >
+      <Text>{selected ? 'Selected' : 'Not selected'}</Text>
+    </TouchableOpacity>
+  );
+}

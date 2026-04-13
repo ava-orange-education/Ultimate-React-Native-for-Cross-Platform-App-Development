@@ -1,0 +1,7 @@
+<FlatList
+  data={products}
+  keyExtractor={(item) => item.id}
+  initialNumToRender={10}
+  maxToRenderPerBatch={8}
+  renderItem={({ item }) => <ProductCard data={item} />}
+/>

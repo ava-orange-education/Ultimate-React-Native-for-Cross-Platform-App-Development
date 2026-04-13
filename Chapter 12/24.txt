@@ -1,0 +1,34 @@
+// actions/languageActions.ts
+export const SET_LOCALE = 'SET_LOCALE';
+
+
+export const setLocale = (locale: string) => ({
+  type: SET_LOCALE,
+  payload: locale,
+});
+Then the corresponding reducer:
+// reducers/languageReducer.ts
+import { SET_LOCALE } from '../actions/languageActions';
+import I18n from '../i18n/i18n';
+
+
+interface LanguageState {
+  locale: string;
+}
+
+
+const initialState: LanguageState = {
+  locale: I18n.locale,
+};
+
+
+export default function languageReducer(state = initialState, action: any) {
+  switch (action.type) {
+    case SET_LOCALE:
+      I18n.locale = action.payload;
+      AsyncStorage.setItem('@app_locale', action.payload);
+      return { ...state, locale: action.payload };
+    default:
+      return state;
+  }
+}

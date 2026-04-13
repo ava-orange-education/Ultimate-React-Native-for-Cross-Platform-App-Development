@@ -1,0 +1,8 @@
+- name: Cleanup old artifacts
+  run: |
+    gh run artifacts \
+      | tail -n +3 \
+      | awk '{print $1}' \
+      | xargs -n1 gh run artifact delete --yes
+  env:
+    GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

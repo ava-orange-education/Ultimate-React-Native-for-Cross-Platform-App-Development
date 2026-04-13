@@ -1,0 +1,17 @@
+// enqueue.js
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+
+export async function enqueueOperation(op) {
+  const queue = JSON.parse(await AsyncStorage.getItem('@write_queue')) || [];
+  queue.push({ ...op, id: Date.now() });
+  await AsyncStorage.setItem('@write_queue', JSON.stringify(queue));
+}
+
+
+// When adding a comment offline
+enqueueOperation({
+  type: 'create',
+  resource: 'comments',
+  payload: { postId: 42, text: 'Great post!' }
+});

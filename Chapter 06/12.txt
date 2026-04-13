@@ -1,0 +1,28 @@
+import React, { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchPosts } from './postsSlice';
+import { RootState } from '../../store';
+
+
+export function PostList() {
+  const dispatch = useDispatch();
+  const { items, status } = useSelector((state: RootState) => state.posts);
+
+
+  useEffect(() => {
+    if (status === 'idle') dispatch(fetchPosts());
+  }, [status, dispatch]);
+
+
+  if (status === 'loading') return <LoadingIndicator />;
+  if (status === 'failed')  return <ErrorMessage />;
+
+
+  return (
+    <FlatList
+      data={items}
+      renderItem={({ item }) => <PostItem post={item} />}
+      keyExtractor={(item) => item.id.toString()}
+    />
+  );
+}

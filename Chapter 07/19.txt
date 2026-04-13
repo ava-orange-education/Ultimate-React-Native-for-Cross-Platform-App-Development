@@ -1,0 +1,7 @@
+// Example toast with react-native-toast-message
+import Toast from 'react-native-toast-message';
+
+
+function showError(message) {
+  Toast.show({ type: 'error', text1: 'An error occurred', text2: message });
+}

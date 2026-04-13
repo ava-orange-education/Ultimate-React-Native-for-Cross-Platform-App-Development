@@ -1,0 +1,44 @@
+// __tests__/LoginFlow.test.tsx
+import React from 'react';
+import { fireEvent, waitFor } from '@testing-library/react-native';
+import AppNavigator from '../src/navigation/AppNavigator';
+import { renderWithProviders } from './test-utils';
+import fetchMock from 'jest-fetch-mock';
+
+
+describe('Login flow', () => {
+  beforeEach(() => {
+    fetchMock.resetMocks();
+  });
+
+
+  it('authenticates and redirects to Home', async () => {
+    // 1. Mock the login API
+    fetchMock.mockResponseOnce(
+      JSON.stringify({ token: 'xyz-token', user: { name: 'Ana' } })
+    );
+
+
+    // 2. Render the full app
+    const { getByPlaceholderText, getByText, store } = renderWithProviders(
+      <AppNavigator />
+    );
+
+
+    // 3. User interactions
+    fireEvent.changeText(getByPlaceholderText('Email'), 'ana@ex.com');
+    fireEvent.changeText(getByPlaceholderText('Password'), 'senha123');
+    fireEvent.press(getByText('Entrar'));
+
+
+    // 4. Wait for the UI update
+    await waitFor(() => {
+      expect(getByText('Bem-vinda, Ana')).toBeTruthy();
+    });
+
+
+    // 5. Verify global (Redux) state
+    const state = store.getState();
+    expect(state.auth.token).toBe('xyz-token');
+  });
+});

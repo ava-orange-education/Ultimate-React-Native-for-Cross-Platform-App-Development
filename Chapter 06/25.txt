@@ -1,0 +1,3 @@
+const TodoItem = React.memo<{ todo: Todo }>(({ todo }) => {
+  return <Text style={todo.completed ? styles.completed : undefined}>{todo.text}</Text>;
+});

@@ -1,0 +1,26 @@
+expo-submit:
+    name: EAS Submit
+    runs-on: ubuntu-latest
+    needs: expo-build
+    steps:
+      - uses: actions/checkout@v3
+
+
+      - name: Install EAS CLI
+        run: npm install -g eas-cli
+
+
+      - name: Authenticate with Expo
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: eas login --token $EXPO_TOKEN
+
+
+      - name: Submit to App Store and Play Store
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          FASTLANE_APPLE_APPLICATION_SPECIFIC_PASSWORD: ${{ secrets.APP_SPECIFIC_PASSWORD }}
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS_JSON }}
+        run: |
+          eas submit --platform ios --latest --non-interactive
+          eas submit --platform android --latest --non-interactive

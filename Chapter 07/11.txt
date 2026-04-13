@@ -1,0 +1,8 @@
+subscription OnNewMessage {
+  messageAdded(roomId: "abc123") {
+    id
+    text
+    author { name }
+    timestamp
+  }
+}

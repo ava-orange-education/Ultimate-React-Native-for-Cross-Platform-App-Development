@@ -1,0 +1,8 @@
+// Hook to monitor a wearable device
+export function useHeartRateMonitor(deviceId: string) {
+  useEffect(() => {
+    BLEManager.connect(deviceId);
+    BLEManager.onUpdate(data => setHeartRate(data.value));
+    return () => BLEManager.disconnect(deviceId);
+  }, [deviceId]);
+}

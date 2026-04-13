@@ -1,0 +1,17 @@
+// useCart.ts
+export function useCart() {
+  const [items, setItems] = useState([]);
+
+
+  const addItem = (item) => {
+    setItems((prev) => [...prev, item]);
+  };
+
+
+  const totalPrice = useMemo(() => {
+    return items.reduce((sum, item) => sum + item.price, 0);
+  }, [items]);
+
+
+  return { items, addItem, totalPrice };
+}

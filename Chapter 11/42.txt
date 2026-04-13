@@ -1,0 +1,2 @@
+// src/types/PermissionTypes.ts
+export type PermissionStatus = 'granted' | 'denied' | 'blocked' | 'unavailable';

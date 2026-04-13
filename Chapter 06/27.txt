@@ -1,0 +1,2 @@
+// features/posts/postsSlice.ts — handles fetching and caching
+// components/PostList.tsx — purely renders posts via selectors and dispatches thunks

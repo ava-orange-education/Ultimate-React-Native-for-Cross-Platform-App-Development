@@ -1,0 +1,16 @@
+// App.js
+import React from 'react';
+import crashlytics from '@react-native-firebase/crashlytics';
+
+
+if (__DEV__) {
+  // Optional: disable automatic collection in development
+  crashlytics().setCrashlyticsCollectionEnabled(false);
+} else {
+  crashlytics().setCrashlyticsCollectionEnabled(true);
+}
+
+
+export default function App() {
+  return <YourRootNavigator />;
+}

@@ -1,0 +1,19 @@
+// src/types/CameraTypes.ts
+export interface BarcodeScanResult {
+  data: string;
+  type: string;
+}
+
+
+import { RNCamera } from 'react-native-camera';
+import { BarcodeScanResult } from '@/types/CameraTypes';
+
+
+export function QRScanner({ onRead }: { onRead: (result: BarcodeScanResult) => void }) {
+  return (
+    <RNCamera
+      style={{ flex: 1 }}
+      onBarCodeRead={({ data, type }) => onRead({ data, type })}
+    />
+  );
+}

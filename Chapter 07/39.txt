@@ -1,0 +1,4 @@
+beforeEach(async () => {
+  await AsyncStorage.clear();
+  // Also recreate or reset SQLite/Realm databases as needed
+});

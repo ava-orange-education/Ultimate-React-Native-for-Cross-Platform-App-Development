@@ -1,0 +1,32 @@
+import analytics from '@react-native-firebase/analytics';
+
+
+// Track a custom event
+async function trackUserSignup(method) {
+  await analytics().logEvent('user_signup', {
+    signup_method: method,
+  });
+}
+
+
+// Tracking screen views
+import { useEffect } from 'react';
+import { useNavigation } from '@react-navigation/native';
+
+
+function HomeScreen() {
+  const navigation = useNavigation();
+
+
+  useEffect(() => {
+    analytics().logScreenView({
+      screen_name: 'Home',
+      screen_class: 'HomeScreen',
+    });
+  }, [navigation]);
+
+
+  return (
+    // Your Home screen component
+  );
+}

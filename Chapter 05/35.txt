@@ -1,0 +1,7 @@
+<Stack.Screen
+  name="Details"
+  component={DetailsScreen}
+  options={({ route }) => ({
+    title: `Item ${route.params.itemId}`,
+  })}
+/>

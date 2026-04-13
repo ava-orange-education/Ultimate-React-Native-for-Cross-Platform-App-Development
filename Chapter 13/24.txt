@@ -1,0 +1,3 @@
+eas credentials:import --platform ios --type distribution \
+  --path ./certs/distribution.p12 \
+  --password ${{ secrets.APPLE_P12_PASSWORD }}

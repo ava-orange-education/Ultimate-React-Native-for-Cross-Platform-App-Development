@@ -1,0 +1,16 @@
+import React from 'react';
+import { View, TextInput, Text } from 'react-native';
+
+
+export default function AccessibleForm() {
+  return (
+    <View>
+      <Text>Full Name:</Text>
+      <TextInput
+        accessible={true}
+        accessibilityLabel="Field to enter your full name"
+        placeholder="Enter here"
+      />
+    </View>
+  );
+}

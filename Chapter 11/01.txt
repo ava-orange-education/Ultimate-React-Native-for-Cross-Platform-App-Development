@@ -1,0 +1,3 @@
+function calculateSubtotal(items: { price: number; quantity: number }[]): number {
+  return items.reduce((sum, { price, quantity }) => sum + price * quantity, 0);
+}

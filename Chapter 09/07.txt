@@ -1,0 +1,18 @@
+import { render, fireEvent } from '@testing-library/react-native';
+import Button from './Button';
+
+
+describe('Button', () => {
+  it('displays the title passed via prop', () => {
+    const { getByText } = render(<Button title="Send" onPress={() => {}} />);
+    expect(getByText('Send')).toBeTruthy();
+  });
+
+
+  it('fires onPress when pressed', () => {
+    const fn = jest.fn();
+    const { getByTestId } = render(<Button title="OK" onPress={fn} />);
+    fireEvent.press(getByTestId('button'));
+    expect(fn).toHaveBeenCalled();
+  });
+});

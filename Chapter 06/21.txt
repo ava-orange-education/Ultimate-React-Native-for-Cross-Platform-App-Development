@@ -1,0 +1,17 @@
+// src/hooks/useCounter.ts
+import { useContext } from 'react';
+import { CounterStateContext, CounterDispatchContext } from '../context/CounterContext';
+
+
+export function useCounter() {
+  const state = useContext(CounterStateContext);
+  const dispatch = useContext(CounterDispatchContext);
+
+
+  if (state === undefined || dispatch === undefined) {
+    throw new Error('useCounter must be used within a CounterProvider');
+  }
+
+
+  return { state, dispatch };
+}

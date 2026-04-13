@@ -1,0 +1,13 @@
+import React from 'react';
+import { Text, View } from 'react-native';
+
+
+export default function ScalableText() {
+  return (
+    <View>
+      <Text allowFontScaling={true} style={{ fontSize: 18 }}>
+        This text scales based on the user's font size preferences.
+      </Text>
+    </View>
+  );
+}

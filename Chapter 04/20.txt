@@ -1,0 +1,5 @@
+<ScrollView nestedScrollEnabled={true}>
+  <ScrollView style={{ height: 200 }}>
+    {/* Inner scrollable content */}
+  </ScrollView>
+</ScrollView>

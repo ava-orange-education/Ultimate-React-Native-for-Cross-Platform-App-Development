@@ -1,0 +1,8 @@
+git_url("git@github.com:my-org/certificates.git")
+type("appstore")                              # or "development", "adhoc"
+app_identifier(["com.myapp.ios"]) 
+username("apple@mycompany.com")
+In your CI environment (GitHub Actions, Bitrise, CircleCI, etc.), set the following environment variables securely:
+export MATCH_PASSWORD="your_repo_password"
+export FASTLANE_USER="apple@mycompany.com"
+export FASTLANE_APPLE_APPLICATION_SPECIFIC_PASSWORD="your_app_specific_password"

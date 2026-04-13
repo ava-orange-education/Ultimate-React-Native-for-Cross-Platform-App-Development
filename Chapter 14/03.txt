@@ -1,0 +1,2 @@
+./gradlew assembleRelease  # generates APK
+./gradlew bundleRelease    # generates AAB

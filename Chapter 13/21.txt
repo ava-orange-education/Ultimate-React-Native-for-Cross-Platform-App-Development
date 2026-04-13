@@ -1,0 +1,22 @@
+steps:
+  - name: Download Keystore
+    uses: actions/download-artifact@v3
+    with:
+      name: android-keystore
+
+
+  - name: Set Signing Environment Variables
+    run: |
+      echo "REACT_NATIVE_KEYSTORE_PASSWORD=${{ secrets.KEYSTORE_PASSWORD }}" >> $GITHUB_ENV
+      echo "REACT_NATIVE_KEY_ALIAS=${{ secrets.KEY_ALIAS }}" >> $GITHUB_ENV
+      echo "REACT_NATIVE_KEY_PASSWORD=${{ secrets.KEY_PASSWORD }}" >> $GITHUB_ENV
+
+
+  - name: Build Android Release
+    run: |
+      cd android
+      ./gradlew assembleRelease \
+        -Pandroid.injected.signing.store.file=$GITHUB_WORKSPACE/android/myapp.keystore \
+        -Pandroid.injected.signing.store.password=$REACT_NATIVE_KEYSTORE_PASSWORD \
+        -Pandroid.injected.signing.key.alias=$REACT_NATIVE_KEY_ALIAS \
+        -Pandroid.injected.signing.key.password=$REACT_NATIVE_KEY_PASSWORD

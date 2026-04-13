@@ -1,0 +1,4 @@
+requestAnimationFrame(() => {
+  const renderTime = Date.now() - startTime;
+  console.log(`Render time: ${renderTime}ms`);
+});

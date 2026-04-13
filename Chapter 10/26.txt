@@ -1,0 +1,6 @@
+// Atomic Button
+export const PrimaryButton = ({ label, onPress }) => (
+  <TouchableOpacity style={styles.button} onPress={onPress}>
+    <Text>{label}</Text>
+  </TouchableOpacity>
+);

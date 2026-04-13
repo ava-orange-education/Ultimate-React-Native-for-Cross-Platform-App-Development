@@ -1,0 +1,12 @@
+import { accelerometer, SensorTypes } from 'react-native-sensors';
+import { AccelerometerData } from '@/types/SensorTypes';
+
+
+export function useAccelerometer(onData: (data: AccelerometerData) => void) {
+  React.useEffect(() => {
+    const subscription = accelerometer.subscribe((data: SensorTypes) => {
+      onData({ ...data } as AccelerometerData);
+    });
+    return () => subscription.unsubscribe();
+  }, [onData]);
+}

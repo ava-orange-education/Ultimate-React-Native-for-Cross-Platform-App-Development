@@ -1,0 +1,1 @@
+yarn add -D typescript @types/react @types/react-native

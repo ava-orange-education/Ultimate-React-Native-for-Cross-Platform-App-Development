@@ -1,0 +1,5 @@
+<Image
+  source={isHighRes ? highResImage : lowResImage}
+  onLoadEnd={() => setIsHighRes(true)}
+  style={{ width: 200, height: 200 }}
+/>

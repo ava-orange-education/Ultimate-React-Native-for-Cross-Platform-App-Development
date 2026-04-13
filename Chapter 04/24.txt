@@ -1,0 +1,6 @@
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+
+<SafeAreaView style={{ flex: 1 }}>
+  {/* Safe visible content */}
+</SafeAreaView>

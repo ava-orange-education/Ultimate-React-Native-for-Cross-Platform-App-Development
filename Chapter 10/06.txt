@@ -1,0 +1,22 @@
+import { useState, useEffect } from 'react';
+import { ActivityIndicator, View } from 'react-native';
+
+export default function LazyChartWrapper() {
+  const [ChartScreen, setChartScreen] = useState(null);
+
+  useEffect(() => {
+    import('./screens/ChartScreen').then(module => {
+      setChartScreen(() => module.default);
+    });
+  }, []);
+
+  if (!ChartScreen) {
+    return (
+      <View style={{ flex: 1, justifyContent: 'center' }}>
+        <ActivityIndicator size="large" />
+      </View>
+    );
+  }
+
+  return <ChartScreen />;
+}

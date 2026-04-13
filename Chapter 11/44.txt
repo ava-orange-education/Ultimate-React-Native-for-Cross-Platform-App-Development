@@ -1,0 +1,2 @@
+git checkout -b upgrade-rn-0.70
+npx react-native upgrade 0.70.0

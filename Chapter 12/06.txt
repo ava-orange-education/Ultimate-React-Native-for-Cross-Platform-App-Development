@@ -1,0 +1,6 @@
+/src
+  /i18n
+    - i18n.ts
+    /translations
+      - en.json
+      - pt.json

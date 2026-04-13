@@ -1,0 +1,15 @@
+// Example usage
+import React from 'react';
+import { Text, View, Button } from 'react-native';
+import I18n from '../i18n/i18n';
+
+
+export default function HomeScreen() {
+  return (
+    <View>
+      <Text>{I18n.t('welcome')}</Text>
+      <Text>{I18n.t('home.greeting', { name: 'Felipe' })}</Text>
+      <Button title={I18n.t('login.button')} onPress={() => {}} />
+    </View>
+  );
+}

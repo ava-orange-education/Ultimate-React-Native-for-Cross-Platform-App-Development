@@ -1,0 +1,4 @@
+// Pseudocode for manual merge
+const server = await api.get(`/posts/${local.id}`);
+const merged = { ...server.data, ...local.changes };
+await api.put(`/posts/${local.id}`, merged);

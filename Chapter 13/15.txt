@@ -1,0 +1,8 @@
+- name: Publish iOS to TestFlight
+  run: fastlane ios beta
+  working-directory: ./fastlane
+
+
+- name: Publish Android to Google Play
+  run: fastlane android beta
+  working-directory: ./fastlane

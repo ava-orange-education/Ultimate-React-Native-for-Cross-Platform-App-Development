@@ -1,0 +1,16 @@
+// App in foreground
+messaging().onMessage(async remoteMessage => {
+  console.log('Foreground notification:', remoteMessage);
+});
+
+// App in background or quit—when opened via notification
+messaging().onNotificationOpenedApp(remoteMessage => {
+  console.log('Notification opened app:', remoteMessage);
+});
+
+// App launched from a quit state
+messaging().getInitialNotification().then(remoteMessage => {
+  if (remoteMessage) {
+    console.log('App launched by notification:', remoteMessage);
+  }
+});

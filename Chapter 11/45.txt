@@ -1,0 +1,6 @@
+// Before (v1): onGestureEvent receives GestureEventType
+function onGestureEvent(event: GestureEventType) { /* ... */ }
+
+
+// After (v2): the signature has changed
+function onGestureEvent(event: NativeSyntheticEvent<PanResponderGestureState>) { /* ... */ }

@@ -1,0 +1,10 @@
+import BackgroundFetch from 'react-native-background-fetch';
+
+BackgroundFetch.configure(
+  { minimumFetchInterval: 15 },
+  async taskId => {
+    // Your sync or notification logic
+    BackgroundFetch.finish(taskId);
+  },
+  error => console.warn('Background fetch failed', error)
+);

@@ -1,0 +1,26 @@
+import { useQuery, gql } from '@apollo/client';
+
+
+const GET_POSTS = gql`
+  query GetPosts {
+    posts {
+      id
+      title
+      author { name }
+    }
+  }
+`;
+
+
+function PostsList() {
+  const { data, loading, error } = useQuery(GET_POSTS);
+  if (loading) return <Text>Loading posts...</Text>;
+  if (error)   return <Text>Error: {error.message}</Text>;
+
+
+  return data.posts.map(post => (
+    <Text key={post.id}>
+      {post.title} — {post.author.name}
+    </Text>
+  ));
+}

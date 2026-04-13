@@ -1,0 +1,14 @@
+<Stack.Navigator initialRouteName="Home" screenOptions={{
+  animation: 'slide_from_right', // other options: 'fade', 'none', 'slide_from_bottom'
+}}>
+  <Stack.Screen
+    name="Home"
+    component={HomeScreen}
+    options={{ title: 'Home Screen' }}
+  />
+  <Stack.Screen
+    name="Details"
+    component={DetailsScreen}
+    options={{ title: 'Details', animation: 'fade' }} // Custom animation for this screen
+  />
+</Stack.Navigator>

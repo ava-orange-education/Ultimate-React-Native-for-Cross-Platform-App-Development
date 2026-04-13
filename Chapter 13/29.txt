@@ -1,0 +1,16 @@
+- name: Notify Slack on failure
+  if: failure()
+  uses: slackapi/slack-github-action@v1.25.0
+  with:
+    payload: |
+      {
+        "channel": "#ci-alerts",
+        "attachments": [
+          {
+            "color": "danger",
+            "text": "The *${{ github.workflow }}* build failed on `${{ github.ref }}`. <${{ github.run_url }}|View details>"
+          }
+        ]
+      }
+  env:
+    SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}

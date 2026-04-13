@@ -1,0 +1,47 @@
+// LanguageContext.tsx
+import React, { createContext, useState, useEffect, ReactNode } from 'react';
+import I18n from './i18n/i18n';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+
+interface LanguageContextProps {
+  locale: string;
+  setLocale: (locale: string) => void;
+}
+
+
+export const LanguageContext = createContext<LanguageContextProps>({
+  locale: I18n.locale,
+  setLocale: () => {},
+});
+
+
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const [locale, setLocaleState] = useState(I18n.locale);
+
+
+  useEffect(() => {
+    async function loadLocale() {
+      const storedLocale = await AsyncStorage.getItem('@app_locale');
+      if (storedLocale) {
+        I18n.locale = storedLocale;
+        setLocaleState(storedLocale);
+      }
+    }
+    loadLocale();
+  }, []);
+
+
+  const setLocale = async (newLocale: string) => {
+    I18n.locale = newLocale;
+    setLocaleState(newLocale);
+    await AsyncStorage.setItem('@app_locale', newLocale);
+  };
+
+
+  return (
+    <LanguageContext.Provider value={{ locale, setLocale }}>
+      {children}
+    </LanguageContext.Provider>
+  );
+}

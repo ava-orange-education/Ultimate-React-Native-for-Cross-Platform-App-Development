@@ -1,0 +1,4 @@
+<key>NSLocationWhenInUseUsageDescription</key>
+<string>This app uses your location to suggest nearby places.</string>
+<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+<string>Allows tracking your position even when the app is in the background.</string>

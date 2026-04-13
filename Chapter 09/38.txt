@@ -1,0 +1,7 @@
+console.log(JSON.stringify({
+  timestamp: new Date().toISOString(),
+  level: 'info',
+  module: 'AuthService',
+  message: 'Login attempt',
+  userId: user.id,
+}));

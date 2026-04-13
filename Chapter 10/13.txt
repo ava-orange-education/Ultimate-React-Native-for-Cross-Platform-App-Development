@@ -1,0 +1,2 @@
+// Incorrect usage
+const memoizedFn = useMemo(() => () => console.log('Hi'), []);

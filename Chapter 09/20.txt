@@ -1,0 +1,2 @@
+const title = await findByText('Dashboard');
+expect(title).toBeTruthy();

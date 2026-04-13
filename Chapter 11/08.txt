@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "allowJs": true,    // includes .js files in the compilation process
+    "checkJs": false,   // doesn't enforce type checks in .js files by default
+    "noEmit": true,
+    "strict": true,
+    "jsx": "react-native",
+    "moduleResolution": "node"
+  },
+  "include": ["src/**/*"]
+}

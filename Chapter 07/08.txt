@@ -1,0 +1,9 @@
+// Example: pagination and filters
+const { data } = await api.get('/products', {
+  params: {
+    page: 2,
+    limit: 50,
+    category: 'electronics',
+    sort: 'price_desc',
+  },
+});

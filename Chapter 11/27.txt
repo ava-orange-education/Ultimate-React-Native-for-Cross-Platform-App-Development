@@ -1,0 +1,18 @@
+import { z } from 'zod';
+
+
+export const UserSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  email: z.string().email(),
+  avatarUrl: z.string().url().optional(),
+  createdAt: z.string().transform(s => new Date(s)),
+});
+
+
+// In a service:
+async function fetchAndParseUser(id: string) {
+  const res = await fetch(`/users/${id}`);
+  const raw = await res.json();
+  return UserSchema.parse(raw); // throws an error if schema validation fails
+}

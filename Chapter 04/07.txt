@@ -1,0 +1,3 @@
+<Text selectable={true}>
+  You can select this text and copy it.
+</Text>

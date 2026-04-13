@@ -1,0 +1,7 @@
+const MyComponent = ({ onSave }) => {
+  const handleClick = useCallback(() => {
+    onSave();
+  }, [onSave]);
+
+  return <Button title="Save" onPress={handleClick} />;
+};

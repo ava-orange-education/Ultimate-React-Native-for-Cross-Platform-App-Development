@@ -1,0 +1,2 @@
+const ProductListWithLoading = withLoading(ProductList);
+// ProductListWithLoading expects all ProductList props + isLoading: boolean

@@ -1,0 +1,16 @@
+// MainApplication.java
+import com.google.firebase.crashlytics.FirebaseCrashlytics;
+
+
+public class MainApplication extends Application {
+  @Override
+  public void onCreate() {
+    super.onCreate();
+    Thread.setDefaultUncaughtExceptionHandler((thread, throwable) -> {
+      FirebaseCrashlytics.getInstance().recordException(throwable);
+      // Hand off to the default handler
+      Thread.getDefaultUncaughtExceptionHandler()
+            .uncaughtException(thread, throwable);
+    });
+  }
+}

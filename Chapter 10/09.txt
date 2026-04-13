@@ -1,0 +1,8 @@
+<FlatList
+  data={products}
+  keyExtractor={(item) => item.id}
+  renderItem={({ item }) => <ProductCard data={item} />}
+  getItemLayout={(data, index) => (
+    { length: 80, offset: 80 * index, index }
+  )}
+/>

@@ -1,0 +1,5 @@
+const ExpensiveComponent = React.memo(({ value }) => {
+  return <Text>{value}</Text>;
+});
+
+ExpensiveComponent.whyDidYouRender = true;

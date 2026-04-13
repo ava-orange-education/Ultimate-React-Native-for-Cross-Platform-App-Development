@@ -1,0 +1,4 @@
+<Button
+  title="Test Crashlytics"
+  onPress={() => crashlytics().crash()}
+/>

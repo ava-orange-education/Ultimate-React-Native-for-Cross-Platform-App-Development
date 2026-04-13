@@ -1,0 +1,22 @@
+// Create
+realm.write(() => {
+  realm.create('User', { id: 1, name: 'Bob', email: 'bob@ex.com' });
+});
+
+
+// Read
+const users = realm.objects('User').filtered('name CONTAINS[c] $0', 'bo');
+
+
+// Update
+realm.write(() => {
+  const user = realm.objectForPrimaryKey('User', 1);
+  user.name = 'Robert';
+});
+
+
+// Delete
+realm.write(() => {
+  const user = realm.objectForPrimaryKey('User', 1);
+  realm.delete(user);
+});

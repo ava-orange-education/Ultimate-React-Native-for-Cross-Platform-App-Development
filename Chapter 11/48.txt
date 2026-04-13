@@ -1,0 +1,23 @@
+// __tests__/productService.test.ts
+import { fetchProducts } from '@/services/productService';
+import { Product } from '@/types/Product';
+
+
+jest.mock('node-fetch', () => require('fetch-mock').sandbox());
+import fetchMock from 'node-fetch';
+
+
+describe('productService', () => {
+  it('should return a list of products typed correctly', async () => {
+    const mockProducts: Product[] = [
+      { id: '1', title: 'Shirt', price: 49.9 },
+      { id: '2', title: 'Pants', price: 99.9 },
+    ];
+    fetchMock.get('https://api.example.com/products', mockProducts);
+
+
+    const products = await fetchProducts();
+    expect(products[0].price).toBeCloseTo(49.9);
+    // TypeScript ensures that .price is a number, not a string
+  });
+});

@@ -1,0 +1,34 @@
+// actionTypes.ts
+export const ADD_TODO = 'todos/add';
+export const REMOVE_TODO = 'todos/remove';
+
+
+// actions.ts
+import { ADD_TODO, REMOVE_TODO } from './actionTypes';
+
+
+export interface AddTodoAction {
+  type: typeof ADD_TODO;
+  payload: { id: string; text: string };
+}
+
+
+export interface RemoveTodoAction {
+  type: typeof REMOVE_TODO;
+  payload: { id: string };
+}
+
+
+export type TodoActions = AddTodoAction | RemoveTodoAction;
+
+
+export const addTodo = (id: string, text: string): AddTodoAction => ({
+  type: ADD_TODO,
+  payload: { id, text },
+});
+
+
+export const removeTodo = (id: string): RemoveTodoAction => ({
+  type: REMOVE_TODO,
+  payload: { id },
+});

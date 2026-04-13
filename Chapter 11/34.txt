@@ -1,0 +1,5 @@
+// src/types/MapTypes.ts
+export interface LatLng {
+  latitude: number;
+  longitude: number;
+}

@@ -1,0 +1,24 @@
+import React from 'react';
+import { Text, View } from 'react-native';
+import { useIntl } from 'react-intl';
+
+
+export default function CurrencyExample() {
+  const intl = useIntl();
+  const price = 3499.99;
+
+
+  return (
+    <View>
+      <Text>
+        {intl.formatNumber(price, { style: 'currency', currency: 'USD' })}
+      </Text>
+      <Text>
+        {intl.formatNumber(price, { style: 'currency', currency: 'BRL' })}
+      </Text>
+      <Text>
+        {intl.formatNumber(price, { style: 'currency', currency: 'EUR' })}
+      </Text>
+    </View>
+  );
+}

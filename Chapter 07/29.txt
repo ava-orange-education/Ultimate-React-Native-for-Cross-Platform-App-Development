@@ -1,0 +1,13 @@
+{!isConnected && (
+  <View style={styles.offlineBanner}>
+    <Text style={styles.offlineText}>
+      Offline — changes will sync when you’re back online
+    </Text>
+  </View>
+)}
+
+
+<FlatList
+  data={localPosts}
+  ListEmptyComponent={<PostSkeleton count={3} />}
+/>

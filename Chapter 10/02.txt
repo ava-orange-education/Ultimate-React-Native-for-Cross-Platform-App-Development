@@ -1,0 +1,6 @@
+// Code using FlatList (on-demand rendering)
+<FlatList
+  data={articles}
+  renderItem={({ item }) => <ArticleCard data={item} />}
+  keyExtractor={item => item.id}
+/>

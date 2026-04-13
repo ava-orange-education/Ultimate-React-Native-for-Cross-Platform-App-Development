@@ -1,0 +1,11 @@
+// src/types/custom.d.ts
+declare module 'awesome-untyped-lib' {
+  interface ConfigOptions {
+    endpoint: string;
+    timeout?: number;
+  }
+
+
+  export function initialize(options: ConfigOptions): void;
+  export function fetchData(id: string): Promise<any>;
+}

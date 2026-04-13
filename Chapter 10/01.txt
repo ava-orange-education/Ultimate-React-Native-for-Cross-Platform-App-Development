@@ -1,0 +1,6 @@
+// Code using ScrollView (not recommended for long lists)
+<ScrollView>
+  {articles.map(article => (
+    <ArticleCard key={article.id} data={article} />
+  ))}
+</ScrollView>

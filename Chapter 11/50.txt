@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "declaration": true,
+    "emitDeclarationOnly": true
+  }
+}
+And add a script:
+"scripts": {
+  "docs": "typedoc --out docs src/types"
+}

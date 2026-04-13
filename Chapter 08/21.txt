@@ -1,0 +1,3 @@
+navigation.navigate(remoteMessage.data.screen, {
+  id: remoteMessage.data.conversationId,
+});

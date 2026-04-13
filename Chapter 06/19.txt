@@ -1,0 +1,44 @@
+// __tests__/postsSaga.test.ts
+import { runSaga } from 'redux-saga';
+import * as api from '../api/posts';
+import { fetchPostsWorker } from '../sagas/postsSaga';
+import { fetchStart, fetchSuccess, fetchFailure } from '../features/posts/postsSlice';
+
+
+describe('fetchPostsWorker saga', () => {
+  it('dispatches success action if API call succeeds', async () => {
+    const fakePosts = [{ id: 1, title: 'Saga', body: 'Test' }];
+    api.fetchPosts = jest.fn().mockResolvedValue(fakePosts);
+
+
+    const dispatched: any[] = [];
+    await runSaga(
+      {
+        dispatch: (action) => dispatched.push(action)
+      },
+      fetchPostsWorker
+    ).toPromise();
+
+
+    expect(dispatched).toContainEqual(fetchStart());
+    expect(dispatched).toContainEqual(fetchSuccess(fakePosts));
+  });
+
+
+  it('dispatches failure action if API call fails', async () => {
+    api.fetchPosts = jest.fn().mockRejectedValue(new Error('Fail'));
+
+
+    const dispatched: any[] = [];
+    await runSaga(
+      {
+        dispatch: (action) => dispatched.push(action)
+      },
+      fetchPostsWorker
+    ).toPromise();
+
+
+    expect(dispatched).toContainEqual(fetchStart());
+    expect(dispatched).toContainEqual(fetchFailure());
+  });
+});

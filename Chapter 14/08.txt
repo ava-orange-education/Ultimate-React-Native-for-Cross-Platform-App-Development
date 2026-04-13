@@ -1,0 +1,17 @@
+// Example pseudocode for forced updates
+import { Alert, Linking } from 'react-native';
+
+
+const MINIMUM_APP_VERSION = '2.0.0';
+
+
+function checkAppVersion(currentVersion) {
+  if (currentVersion < MINIMUM_APP_VERSION) {
+    Alert.alert(
+      'Update Required',
+      'Please update to continue using the app.',
+      [{ text: 'Update Now', onPress: () => Linking.openURL(appStoreUrl) }],
+      { cancelable: false }
+    );
+  }
+}

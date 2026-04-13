@@ -1,0 +1,14 @@
+import InAppReview from 'react-native-in-app-review';
+
+
+function promptForReview() {
+  if (InAppReview.isAvailable()) {
+    InAppReview.RequestInAppReview()
+      .then((hasFlowFinishedSuccessfully) => {
+        // Optional: record that you asked, to avoid asking too often
+      })
+      .catch((err) => {
+        console.warn('Review prompt failed', err);
+      });
+  }
+}

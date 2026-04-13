@@ -1,0 +1,10 @@
+// Simple skeleton component
+function ItemSkeleton() {
+  return (
+    <View style={styles.skeletonCard}>
+      <View style={styles.skeletonAvatar} />
+      <View style={styles.skeletonLineShort} />
+      <View style={styles.skeletonLineLong} />
+    </View>
+  );
+}

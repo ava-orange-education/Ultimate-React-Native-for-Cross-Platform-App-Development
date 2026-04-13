@@ -1,0 +1,5 @@
+<Image
+  source={{ uri: 'https://reactnative.dev/img/tiny_logo.png' }}
+  style={{ width: 300, height: 150 }}
+  resizeMode="contain"
+/>

@@ -1,0 +1,14 @@
+What's New (v1.5.0):
+
+
+New Features:
+- Dark mode support
+- New profile screen
+
+
+Improvements:
+- Improved loading speed on home screen
+
+
+Bug Fixes:
+- Fixed login issue affecting some users

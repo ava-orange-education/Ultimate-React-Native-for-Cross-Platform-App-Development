@@ -1,0 +1,18 @@
+// features/todos/selectors.ts
+import { createSelector } from 'reselect';
+import { RootState } from '../../store';
+
+
+const selectTodosState = (state: RootState) => state.todos;
+
+
+export const selectAllTodos = createSelector(
+  selectTodosState,
+  (todosState) => todosState.items
+);
+
+
+export const selectCompletedTodos = createSelector(
+  selectTodosState,
+  (todosState) => todosState.items.filter((t) => t.completed)
+);

@@ -1,0 +1,25 @@
+// __tests__/userService.test.js
+import axios from 'axios';
+import { UserService } from '../services/userService';
+
+
+jest.mock('axios');
+
+
+describe('UserService', () => {
+  it('should return a list of users', async () => {
+    const fakeUsers = [{ id: 1, name: 'Alice' }];
+    axios.get.mockResolvedValue({ data: fakeUsers });
+
+
+    const result = await UserService.getAll();
+    expect(axios.get).toHaveBeenCalledWith('/users', expect.any(Object));
+    expect(result).toEqual(fakeUsers);
+  });
+
+
+  it('should throw on network failure', async () => {
+    axios.get.mockRejectedValue(new Error('Network Error'));
+    await expect(UserService.getAll()).rejects.toThrow('Network Error');
+  });
+});

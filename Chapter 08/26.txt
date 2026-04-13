@@ -1,0 +1,9 @@
+BGTaskScheduler.shared.register(
+  forTaskWithIdentifier: "com.myapp.sync",
+  using: nil
+) { task in
+  // Call your JS bridge to sync data
+  MySyncModule.performSync { success in
+    task.setTaskCompleted(success: success)
+  }
+}

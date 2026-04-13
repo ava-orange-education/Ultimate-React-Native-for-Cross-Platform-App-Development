@@ -1,0 +1,20 @@
+Create a helper to render your UI with all contexts:
+// test-utils.tsx
+import React, { ReactElement } from 'react';
+import { render } from '@testing-library/react-native';
+import { Provider as ReduxProvider } from 'react-redux';
+import { NavigationContainer } from '@react-navigation/native';
+import configureStore from './src/store';
+
+
+export function renderWithProviders(ui: ReactElement) {
+  const store = configureStore();
+  return {
+    ...render(
+      <ReduxProvider store={store}>
+        <NavigationContainer>{ui}</NavigationContainer>
+      </ReduxProvider>
+    ),
+    store,
+  };
+}

@@ -1,0 +1,9 @@
+function withLoading<P>(Component: React.ComponentType<P>) {
+  return function WrappedWithLoading(props: P & { isLoading: boolean }) {
+    const { isLoading, ...rest } = props;
+    if (isLoading) {
+      return <ActivityIndicator />;
+    }
+    return <Component {...(rest as P)} />;
+  };
+}

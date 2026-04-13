@@ -1,0 +1,19 @@
+// In your top-level component
+import { useNetworkStatus } from '../hooks/useNetworkStatus';
+
+
+function AppContainer() {
+  const isConnected = useNetworkStatus();
+
+
+  return (
+    <>
+      {!isConnected && (
+        <View style={styles.offlineBanner}>
+          <Text style={styles.offlineText}>You are offline</Text>
+        </View>
+      )}
+      {/* rest of your UI */}
+    </>
+  );
+}

@@ -1,0 +1,17 @@
+useMutation(CREATE_COMMENT, {
+  update(cache, { data: { createComment } }) {
+    cache.modify({
+      fields: {
+        comments(existing = []) {
+          const newRef = cache.writeFragment({
+            data: createComment,
+            fragment: gql`
+              fragment NewComment on Comment { id text }
+            `
+          });
+          return [...existing, newRef];
+        }
+      }
+    });
+  }
+});

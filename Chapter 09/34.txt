@@ -1,0 +1,2 @@
+crashlytics().log('[Auth] Login started');
+crashlytics().log('[Auth] Login succeeded');

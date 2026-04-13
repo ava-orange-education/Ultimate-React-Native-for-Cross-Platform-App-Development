@@ -1,0 +1,9 @@
+const InfoBox = React.memo(({ title, content }) => {
+  console.log('InfoBox rendered');
+  return (
+    <View>
+      <Text>{title}</Text>
+      <Text>{content}</Text>
+    </View>
+  );
+});

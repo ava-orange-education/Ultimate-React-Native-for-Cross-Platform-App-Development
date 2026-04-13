@@ -1,0 +1,25 @@
+// src/i18n/i18n.ts
+import I18n from 'i18n-js';
+import { getLocales } from 'expo-localization'; // Use react-native-localize if not using Expo
+
+
+// Import translation files
+import pt from './translations/pt.json';
+import en from './translations/en.json';
+
+
+// Define available translations
+I18n.translations = { pt, en };
+
+
+// Set default locale and fallback
+I18n.fallbacks = true;
+I18n.defaultLocale = 'en';
+
+
+// Automatically detect device language
+const locales = getLocales();
+I18n.locale = locales[0].languageCode;
+
+
+export default I18n;

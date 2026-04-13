@@ -1,0 +1,8 @@
+// src/types/UserDTO.ts
+export interface UserDTO {
+  id: string;
+  name: string;
+  email: string;
+  avatarUrl?: string;    // optional
+  createdAt: string;     // ISO date
+}

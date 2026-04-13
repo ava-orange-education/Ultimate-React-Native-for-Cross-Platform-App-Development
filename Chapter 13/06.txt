@@ -1,0 +1,14 @@
+- name: Install Cypress
+  run: npm ci
+
+
+- name: Run Cypress
+  run: npx cypress run --record --key ${{ secrets.CYPRESS_RECORD_KEY }}
+
+
+// cypress.json
+{
+  "baseUrl": "http://localhost:3000",
+  "video": true,
+  "screenshotsFolder": "cypress/screenshots"
+}

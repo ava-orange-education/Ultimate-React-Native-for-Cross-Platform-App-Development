@@ -1,0 +1,16 @@
+src/
+  features/
+    todos/
+      todosSlice.ts
+      selectors.ts
+      types.ts
+      __tests__/
+        todosSlice.test.ts
+    posts/
+      postsSlice.ts
+      selectors.ts
+      sagas.ts
+      __tests__/
+        postsSaga.test.ts
+  store/
+    index.ts

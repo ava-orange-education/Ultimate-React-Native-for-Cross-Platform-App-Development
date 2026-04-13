@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "test:unit": "mocha --recursive 'src/**/*.spec.ts'"
+  }
+}
+
+
+- name: Run unit tests (Mocha)
+  run: npm run test:unit

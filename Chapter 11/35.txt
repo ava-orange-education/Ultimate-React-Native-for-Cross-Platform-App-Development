@@ -1,0 +1,24 @@
+import MapView, { Marker } from 'react-native-maps';
+import { LatLng } from '@/types/MapTypes';
+
+
+interface MapProps {
+  initialRegion: {
+    latitude: number;
+    longitude: number;
+    latitudeDelta: number;
+    longitudeDelta: number;
+  };
+  markers: LatLng[];
+}
+
+
+export function GeoMap({ initialRegion, markers }: MapProps) {
+  return (
+    <MapView style={{ flex: 1 }} initialRegion={initialRegion}>
+      {markers.map((coord, idx) => (
+        <Marker key={idx} coordinate={coord} />
+      ))}
+    </MapView>
+  );
+}

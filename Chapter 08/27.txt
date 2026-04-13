@@ -1,0 +1,3 @@
+let request = BGProcessingTaskRequest(identifier: "com.myapp.sync")
+request.earliestBeginDate = Date(timeIntervalSinceNow: 15 * 60)
+try? BGTaskScheduler.shared.submit(request)

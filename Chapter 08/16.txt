@@ -1,0 +1,6 @@
+async function requestPermission() {
+  const authStatus = await messaging().requestPermission();
+  if (authStatus === messaging.AuthorizationStatus.AUTHORIZED) {
+    console.log('Notification permission granted');
+  }
+}

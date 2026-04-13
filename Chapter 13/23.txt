@@ -1,0 +1,2 @@
+eas credentials
+eas credentials:manager --platform ios

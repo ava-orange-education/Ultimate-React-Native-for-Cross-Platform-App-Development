@@ -1,0 +1,9 @@
+import { KeyboardAvoidingView, Platform } from 'react-native';
+
+
+<KeyboardAvoidingView
+  behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+  style={{ flex: 1 }}
+>
+  {/* Form or input fields */}
+</KeyboardAvoidingView>

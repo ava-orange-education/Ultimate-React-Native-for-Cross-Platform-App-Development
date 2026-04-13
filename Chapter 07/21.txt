@@ -1,0 +1,2 @@
+import * as Sentry from '@sentry/react-native';
+Sentry.init({ dsn: 'https://your-dsn@sentry.io/xyz' });

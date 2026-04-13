@@ -1,0 +1,20 @@
+interface ProductCardProps {
+  id: string;
+  name: string;
+  price: number;
+  onAddToCart: (productId: string) => void;
+}
+
+
+export const ProductCard: React.FC<ProductCardProps> = ({
+  id,
+  name,
+  price,
+  onAddToCart,
+}) => (
+  <View style={styles.card}>
+    <Text>{name}</Text>
+    <Text>R$ {price.toFixed(2)}</Text>
+    <Button title="Add" onPress={() => onAddToCart(id)} />
+  </View>
+);

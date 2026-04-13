@@ -1,0 +1,29 @@
+<View style={styles.row}>
+  <View style={styles.boxRed} />
+  <View style={styles.boxGreen} />
+  <View style={styles.boxBlue} />
+</View>
+
+
+const styles = StyleSheet.create({
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    padding: 10,
+  },
+  boxRed: {
+    width: 60,
+    height: 60,
+    backgroundColor: 'red',
+  },
+  boxGreen: {
+    width: 60,
+    height: 60,
+    backgroundColor: 'green',
+  },
+  boxBlue: {
+    width: 60,
+    height: 60,
+    backgroundColor: 'blue',
+  },
+});

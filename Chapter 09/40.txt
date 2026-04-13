@@ -1,0 +1,6 @@
+import * as Sentry from '@sentry/react-native';
+
+
+Sentry.init({ dsn: 'https://<PUBLIC_KEY>@o0.ingest.sentry.io/0' });
+Sentry.captureMessage('User clicked purchase', 'info');
+Sentry.captureException(new Error('Payment failed'));

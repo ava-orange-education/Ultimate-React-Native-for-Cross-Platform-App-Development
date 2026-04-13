@@ -1,0 +1,7 @@
+// Before a critical action
+crashlytics().log('Starting user data fetch');
+
+
+// Within a flow
+crashlytics().setUserId(user.id);
+crashlytics().setAttribute('feature_flag', 'new-home');

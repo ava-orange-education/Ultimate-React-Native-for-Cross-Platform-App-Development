@@ -1,0 +1,5 @@
+async function fetchUser(id: string): Promise<UserDTO> {
+  const res = await fetch(`https://api.example.com/users/${id}`);
+  const json = await res.json();
+  return json as UserDTO;
+}

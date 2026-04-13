@@ -1,0 +1,10 @@
+// Without memoization
+const InfoBox = ({ title, content }) => {
+  console.log('InfoBox rendered');
+  return (
+    <View>
+      <Text>{title}</Text>
+      <Text>{content}</Text>
+    </View>
+  );
+};

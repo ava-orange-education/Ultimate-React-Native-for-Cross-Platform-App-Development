@@ -1,0 +1,14 @@
+jobs:
+  test:
+    docker:
+      - image: cimg/node:18
+    steps:
+      - checkout
+      - run: npm ci
+      - run: npm test
+      - store_artifacts:
+          path: coverage
+workflows:
+  test_workflow:
+    jobs:
+      - test

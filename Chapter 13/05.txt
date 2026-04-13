@@ -1,0 +1,16 @@
+- name: Build Android for Detox
+  run: |
+    cd android
+    ./gradlew assembleDebug assembleAndroidTest -DtestBuildType=debug
+
+
+- name: Run Detox tests
+  run: npm run test:e2e
+
+
+// package.json
+{
+  "scripts": {
+    "test:e2e": "detox test --configuration android.emu.debug"
+  }
+}

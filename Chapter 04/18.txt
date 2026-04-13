@@ -1,0 +1,6 @@
+<TextInput
+  placeholder="Full name"
+  accessibilityLabel="Full name field"
+  accessible={true}
+  style={styles.input}
+/>

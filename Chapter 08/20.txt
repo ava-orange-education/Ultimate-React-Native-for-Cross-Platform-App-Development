@@ -1,0 +1,5 @@
+{
+  "to": "<device_token>",
+  "notification": { "title": "New Message", "body": "You have a new message" },
+  "data": { "screen": "Chat", "conversationId": "12345" }
+}

@@ -1,0 +1,9 @@
+jest.mock('../utils/formatDate', () => ({
+  formatDate: () => '01/01/2025',
+}));
+import { formatDate } from '../utils/formatDate';
+
+
+test('formatDate uses the mock', () => {
+  expect(formatDate(new Date())).toBe('01/01/2025');
+});

@@ -1,0 +1,9 @@
+import * as Sentry from '@sentry/react-native';
+
+
+Sentry.init({ dsn: 'https://<key>@sentry.io/<project>' });
+
+
+function handleError(err: unknown) {
+  Sentry.captureException(err);
+}

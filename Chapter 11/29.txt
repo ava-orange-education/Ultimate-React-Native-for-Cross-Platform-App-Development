@@ -1,0 +1,12 @@
+export interface Product {
+  id: string;
+  title: string;
+  price: number;
+}
+
+
+declare module '@/types/Product' {
+  interface Product {
+    calculateDiscountedPrice(discount: number): number;
+  }
+}

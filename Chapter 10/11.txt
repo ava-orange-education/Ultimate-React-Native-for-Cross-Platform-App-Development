@@ -1,0 +1,13 @@
+const expensiveCalculation = (input: number) => {
+  let result = 0;
+  for (let i = 0; i < 1_000_000; i++) {
+    result += i * input;
+  }
+  return result;
+};
+
+const MyComponent = ({ number }) => {
+  const result = useMemo(() => expensiveCalculation(number), [number]);
+
+  return <Text>Result: {result}</Text>;
+};

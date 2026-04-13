@@ -1,0 +1,3 @@
+const { data } = useQuery(GET_POSTS, {
+  fetchPolicy: 'cache-and-network',
+});

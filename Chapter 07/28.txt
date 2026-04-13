@@ -1,0 +1,31 @@
+// src/data/userRepository.js
+import api from '../services/api';
+import { realm } from '../database/realm';
+
+
+export const UserRepository = {
+  // Local source of truth
+  getAllLocal: () => realm.objects('User').sorted('name'),
+  saveLocal: users => {
+    realm.write(() => {
+      users.forEach(u =>
+        realm.create('User', u, Realm.UpdateMode.Modified)
+      );
+    });
+  },
+
+
+  // Remote source of truth
+  fetchRemote: async () => {
+    const response = await api.get('/users');
+    return response.data;
+  },
+
+
+  // Simple sync
+  sync: async () => {
+    const remoteUsers = await UserRepository.fetchRemote();
+    UserRepository.saveLocal(remoteUsers);
+    return remoteUsers;
+  },
+};

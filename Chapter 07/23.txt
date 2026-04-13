@@ -1,0 +1,13 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+
+// Save a token
+await AsyncStorage.setItem('@auth_token', token);
+
+
+// Retrieve the token
+const token = await AsyncStorage.getItem('@auth_token');
+
+
+// Remove a value
+await AsyncStorage.removeItem('@auth_token');

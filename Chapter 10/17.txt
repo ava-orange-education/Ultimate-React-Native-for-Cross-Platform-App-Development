@@ -1,0 +1,10 @@
+const Parent = () => {
+  const [count, setCount] = useState(0);
+
+  return (
+    <>
+      <Button title="Increment" onPress={() => setCount(count + 1)} />
+      <InfoBox title="Static" content="Does not change" />
+    </>
+  );
+};

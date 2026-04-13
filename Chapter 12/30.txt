@@ -1,0 +1,13 @@
+import React from 'react';
+import { View, Text } from 'react-native';
+
+
+export default function AccessibleText() {
+  return (
+    <View style={{ backgroundColor: '#ffffff', padding: 16 }}>
+      <Text style={{ color: '#111827', fontSize: 16 }}>
+        Text with adequate contrast for readability.
+      </Text>
+    </View>
+  );
+}

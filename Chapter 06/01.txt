@@ -1,0 +1,9 @@
+<Root>
+  <ScreenA user={user}>
+    <ScreenB user={user}>
+      <ScreenC user={user}>
+        <NetworkIndicator user={user} />
+      </ScreenC>
+    </ScreenB>
+  </ScreenA>
+</Root>

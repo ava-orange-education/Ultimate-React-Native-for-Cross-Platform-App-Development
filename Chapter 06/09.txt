@@ -1,0 +1,23 @@
+// src/features/todos/TodoList.tsx
+import React, { useEffect } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+import { fetchTodos, selectAllTodos } from './todosSlice';
+
+
+export function TodoList() {
+  const dispatch = useDispatch();
+  const todos = useSelector(selectAllTodos);
+  const status = useSelector((state: RootState) => state.todos.status);
+
+
+  useEffect(() => {
+    if (status === 'idle') {
+      dispatch(fetchTodos());
+    }
+  }, [status, dispatch]);
+
+
+  return (
+    // render your todo items
+  );
+}

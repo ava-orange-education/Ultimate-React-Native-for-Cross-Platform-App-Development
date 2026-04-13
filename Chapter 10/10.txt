@@ -1,0 +1,20 @@
+const ProductList = ({ products }) => {
+  const renderItem = useCallback(
+    ({ item }) => <ProductCard data={item} />,
+    []
+  );
+
+  return (
+    <FlatList
+      data={products}
+      keyExtractor={(item) => item.id}
+      renderItem={renderItem}
+      initialNumToRender={12}
+      maxToRenderPerBatch={10}
+      windowSize={5}
+      getItemLayout={(data, index) => (
+        { length: 100, offset: 100 * index, index }
+      )}
+    />
+  );
+};

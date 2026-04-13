@@ -1,0 +1,26 @@
+// src/services/userService.js
+import api from './api';
+
+
+export const UserService = {
+  async getAll({ page = 1, limit = 20, filters = {} } = {}) {
+    const params = { page, limit, ...filters };
+    const response = await api.get('/users', { params });
+    return response.data;
+  },
+
+
+  async getById(id) {
+    const response = await api.get(`/users/${id}`);
+    return response.data;
+  },
+
+
+  async create(payload) {
+    const response = await api.post('/users', payload);
+    return response.data;
+  },
+
+
+  // other methods: update, delete...
+};

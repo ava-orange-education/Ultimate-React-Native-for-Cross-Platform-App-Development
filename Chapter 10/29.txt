@@ -1,0 +1,9 @@
+// Avoid:
+<Button onPress={() => doSomething()} />
+
+
+// Prefer:
+const handlePress = useCallback(() => doSomething(), []);
+<Button onPress={handlePress} />
+Use React.memo for pure and list child components:
+const Item = React.memo(({ title }) => <Text>{title}</Text>);

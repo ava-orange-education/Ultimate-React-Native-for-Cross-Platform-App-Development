@@ -1,0 +1,8 @@
+platform :ios do
+  desc "Build and upload to TestFlight"
+  lane :beta do
+    match(type: "appstore")                               # Syncs provisioning profiles and certificates
+    gym(scheme: "MyApp", export_method: "app-store")      # Builds the .ipa
+    pilot(skip_submission: true)                          # Uploads to TestFlight
+  end
+end

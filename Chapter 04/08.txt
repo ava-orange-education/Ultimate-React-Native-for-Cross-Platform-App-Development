@@ -1,0 +1,3 @@
+<Text onPress={() => Linking.openURL('https://reactnative.dev')}>
+  Access official documentation.
+</Text>

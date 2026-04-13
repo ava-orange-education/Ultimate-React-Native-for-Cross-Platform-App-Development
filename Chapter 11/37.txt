@@ -1,0 +1,12 @@
+import QRCode from 'react-native-qrcode-svg';
+
+
+interface QRProps {
+  value: string;
+  size?: number;
+}
+
+
+export function QRGenerator({ value, size = 150 }: QRProps) {
+  return <QRCode value={value} size={size} />;
+}

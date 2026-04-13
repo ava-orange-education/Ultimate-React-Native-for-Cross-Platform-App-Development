@@ -1,0 +1,5 @@
+// Instead of:
+import { ProductCard } from '../../../features/products/components/ProductCard';
+
+// You can use:
+import { ProductCard } from 'features/products';

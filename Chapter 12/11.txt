@@ -1,0 +1,24 @@
+// src/App.tsx
+import React from 'react';
+import { IntlProvider } from 'react-intl';
+import messages_en from './i18n/translations/en.json';
+import messages_pt from './i18n/translations/pt.json';
+import { getLocales } from 'expo-localization';
+
+
+const messages: Record<string, Record<string, string>> = {
+  en: messages_en,
+  pt: messages_pt,
+};
+
+
+const locale = getLocales()[0].languageCode;
+
+
+export default function App() {
+  return (
+    <IntlProvider locale={locale} messages={messages[locale]}>
+      {/* Your root component here */}
+    </IntlProvider>
+  );
+}

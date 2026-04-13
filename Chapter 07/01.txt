@@ -1,0 +1,17 @@
+// Example: REST request using Axios
+import axios from 'axios';
+
+
+const api = axios.create({ baseURL: 'https://api.example.com/v1' });
+
+
+// Fetch all users
+async function fetchUsers() {
+  try {
+    const response = await api.get('/users');
+    return response.data;
+  } catch (error) {
+    console.error('Failed to fetch users:', error);
+    throw error;
+  }
+}

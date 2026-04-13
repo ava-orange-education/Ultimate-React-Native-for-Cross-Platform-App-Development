@@ -1,0 +1,4 @@
+<List
+  items={[{ id: '1', name: 'Shirt' }]}
+  renderItem={(product) => <Text>{product.name}</Text>}
+/>

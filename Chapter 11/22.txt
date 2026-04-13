@@ -1,0 +1,1 @@
+type UserContact = Pick<User, 'name' | 'email'>;

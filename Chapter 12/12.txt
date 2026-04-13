@@ -1,0 +1,15 @@
+import React from 'react';
+import { Text } from 'react-native';
+import { useIntl } from 'react-intl';
+
+
+export default function Greeting() {
+  const intl = useIntl();
+
+
+  return (
+    <Text>
+      {intl.formatMessage({ id: 'home.greeting' }, { name: 'Felipe' })}
+    </Text>
+  );
+}

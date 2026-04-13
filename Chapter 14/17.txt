@@ -1,0 +1,37 @@
+// Simplified feedback form component
+import { useState } from 'react';
+import { View, TextInput, Button, Alert } from 'react-native';
+
+
+export default function FeedbackForm() {
+  const [message, setMessage] = useState('');
+
+
+  const submitFeedback = async () => {
+    try {
+      await fetch('https://your.api/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message, timestamp: new Date().toISOString() }),
+      });
+      Alert.alert('Thanks!', 'Your feedback has been sent.');
+      setMessage('');
+    } catch (e) {
+      Alert.alert('Error', 'Failed to send feedback. Please try again later.');
+    }
+  };
+
+
+  return (
+    <View>
+      <TextInput
+        placeholder="Tell us what you think..."
+        value={message}
+        onChangeText={setMessage}
+        multiline
+        style={{ borderWidth: 1, padding: 8, minHeight: 100 }}
+      />
+      <Button title="Submit Feedback" onPress={submitFeedback} disabled={!message.trim()} />
+    </View>
+  );
+}

@@ -1,0 +1,32 @@
+import React from 'react';
+import { View, Text, TouchableOpacity } from 'react-native';
+
+
+export default function ModalExample() {
+  return (
+    <View
+      accessible={true}
+      accessibilityViewIsModal={true}
+    >
+      <Text>You need to confirm this action.</Text>
+
+
+      <TouchableOpacity
+        accessible={true}
+        accessibilityLabel="Confirm action"
+        accessibilityRole="button"
+      >
+        <Text>Confirm</Text>
+      </TouchableOpacity>
+
+
+      <TouchableOpacity
+        accessible={true}
+        accessibilityLabel="Cancel action"
+        accessibilityRole="button"
+      >
+        <Text>Cancel</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}

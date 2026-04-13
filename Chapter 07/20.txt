@@ -1,0 +1,12 @@
+ import axiosRetry from 'axios-retry';
+
+
+axiosRetry(api, {
+  retries: 3,
+  retryDelay: retryCount => {
+    const base = Math.pow(2, retryCount) * 1000;
+    const jitter = Math.random() * 1000;
+    return base + jitter;
+  },
+  retryCondition: error => !error.response || error.response.status >= 500,
+});

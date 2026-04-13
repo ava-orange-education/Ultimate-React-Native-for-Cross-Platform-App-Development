@@ -1,0 +1,27 @@
+import React, { useEffect } from 'react';
+import { Button, View, Text } from 'react-native';
+import { useLanguageStore } from './languageStore';
+import I18n from './i18n/i18n';
+
+
+export default function LanguageSwitcher() {
+  const { locale, setLocale, loadStoredLocale } = useLanguageStore();
+
+
+  useEffect(() => {
+    loadStoredLocale();
+  }, []);
+
+
+  const toggleLanguage = () => {
+    setLocale(locale === 'en' ? 'pt' : 'en');
+  };
+
+
+  return (
+    <View>
+      <Text>{I18n.t('welcome')}</Text>
+      <Button title="Change Language" onPress={toggleLanguage} />
+    </View>
+  );
+}

@@ -1,0 +1,11 @@
+import React, { Suspense, lazy } from 'react';
+
+const ChartScreen = lazy(() => import('./screens/ChartScreen'));
+
+export default function App() {
+  return (
+    <Suspense fallback={<LoadingIndicator />}>
+      <ChartScreen />
+    </Suspense>
+  );
+}

@@ -1,0 +1,20 @@
+<Drawer.Navigator
+  initialRouteName="Home"
+  screenOptions={{
+    drawerPosition: 'left', // or 'right'
+    drawerStyle: {
+      backgroundColor: '#f0f0f0',
+      width: 250,
+    },
+    drawerLabelStyle: {
+      fontSize: 16,
+      fontWeight: 'bold',
+    },
+    drawerActiveTintColor: '#6200EE',
+    drawerInactiveTintColor: 'gray',
+  }}
+>
+  <Drawer.Screen name="Home" component={HomeScreen} />
+  <Drawer.Screen name="Profile" component={ProfileScreen} />
+  <Drawer.Screen name="Settings" component={SettingsScreen} />
+</Drawer.Navigator>

@@ -1,0 +1,7 @@
+const MyComponent = ({ onClick }) => {
+  const handleClick = useCallback(() => {
+    console.log('Clicked');
+  }, []);
+
+  return <Button title="Click here" onPress={handleClick} />;
+};

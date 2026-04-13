@@ -1,0 +1,2 @@
+npm install react-intl
+npm install --save-dev @types/react-intl

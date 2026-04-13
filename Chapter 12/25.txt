@@ -1,0 +1,37 @@
+import React, { useEffect } from 'react';
+import { View, Button, Text } from 'react-native';
+import { useDispatch, useSelector } from 'react-redux';
+import { setLocale } from '../actions/languageActions';
+import I18n from '../i18n/i18n';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+
+export default function LanguageSwitcher() {
+  const dispatch = useDispatch();
+  const locale = useSelector((state: any) => state.language.locale);
+
+
+  useEffect(() => {
+    async function loadLocale() {
+      const storedLocale = await AsyncStorage.getItem('@app_locale');
+      if (storedLocale) {
+        dispatch(setLocale(storedLocale));
+      }
+    }
+    loadLocale();
+  }, []);
+
+
+  const toggleLanguage = () => {
+    const newLocale = locale === 'en' ? 'pt' : 'en';
+    dispatch(setLocale(newLocale));
+  };
+
+
+  return (
+    <View>
+      <Text>{I18n.t('welcome')}</Text>
+      <Button title="Change Language" onPress={toggleLanguage} />
+    </View>
+  );
+}

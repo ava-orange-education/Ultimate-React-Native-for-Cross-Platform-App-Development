@@ -1,0 +1,6 @@
+// src/types/BleTypes.ts
+export interface BleDevice {
+  id: string;
+  name: string;
+  rssi: number;
+}

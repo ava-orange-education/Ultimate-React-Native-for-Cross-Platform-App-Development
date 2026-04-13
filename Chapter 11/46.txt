@@ -1,0 +1,3 @@
+yarn install && npx react-native run-android --variant=release
+jest --coverage
+detox test --configuration android.emu.release

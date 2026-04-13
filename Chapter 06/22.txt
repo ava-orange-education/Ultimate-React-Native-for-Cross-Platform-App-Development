@@ -1,0 +1,17 @@
+// src/components/CounterDisplay.tsx
+import React from 'react';
+import { useCounter } from '../hooks/useCounter';
+
+
+export function CounterDisplay() {
+  const { state, dispatch } = useCounter();
+
+
+  return (
+    <View style={{ alignItems: 'center' }}>
+      <Text>Current Count: {state.count}</Text>
+      <Button title="+" onPress={() => dispatch({ type: 'increment' })} />
+      <Button title="–" onPress={() => dispatch({ type: 'decrement' })} />
+    </View>
+  );
+}

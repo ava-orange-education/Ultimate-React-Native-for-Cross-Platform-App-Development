@@ -1,0 +1,13 @@
+api.interceptors.response.use(
+  response => response,
+  error => {
+    Sentry.captureException(error, {
+      extra: {
+        url: error.config.url,
+        method: error.config.method,
+        status: error.response?.status,
+      }
+    });
+    return Promise.reject(error);
+  }
+);

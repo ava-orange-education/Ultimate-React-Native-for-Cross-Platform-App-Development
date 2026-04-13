@@ -1,0 +1,11 @@
+function HomeScreen({ navigation }) {
+  return (
+    <Button
+      title="Go to Details"
+      onPress={() => navigation.navigate('Details', {
+        itemId: 42,
+        otherParam: 'Some information',
+      })}
+    />
+  );
+}

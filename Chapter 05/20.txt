@@ -1,0 +1,24 @@
+<Tab.Navigator
+  initialRouteName="Home"
+  screenOptions={{
+    tabBarActiveTintColor: '#ffffff',
+    tabBarInactiveTintColor: '#cccccc',
+    tabBarActiveBackgroundColor: '#6200EE',
+    tabBarInactiveBackgroundColor: '#3700B3',
+    tabBarLabelStyle: {
+      fontSize: 12,
+      fontWeight: '600',
+      marginBottom: 4,
+    },
+    tabBarStyle: {
+      height: 60,
+      paddingVertical: 5,
+      backgroundColor: '#121212',
+      borderTopWidth: 0,
+    },
+  }}
+>
+  <Tab.Screen name="Home" component={HomeScreen} options={{ title: 'Home' }} />
+  <Tab.Screen name="Profile" component={ProfileScreen} options={{ title: 'Profile' }} />
+  <Tab.Screen name="Settings" component={SettingsScreen} options={{ title: 'Settings' }} />
+</Tab.Navigator>

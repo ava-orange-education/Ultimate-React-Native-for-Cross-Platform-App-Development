@@ -1,0 +1,13 @@
+import * as yup from 'yup';
+
+
+export const ProductSchema = yup.object({
+  id: yup.string().required(),
+  title: yup.string().required(),
+  price: yup.number().positive().required(),
+  description: yup.string().optional(),
+});
+
+
+// Inferring the type from the schema:
+export type ProductFromSchema = yup.InferType<typeof ProductSchema>;

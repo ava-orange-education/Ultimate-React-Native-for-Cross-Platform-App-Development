@@ -1,0 +1,22 @@
+import { useMutation, gql } from '@apollo/client';
+
+
+const CREATE_COMMENT = gql`
+  mutation CreateComment($input: CommentInput!) {
+    createComment(input: $input) { id text }
+  }
+`;
+
+
+function CommentForm({ postId }) {
+  const [createComment, { loading, error }] = useMutation(CREATE_COMMENT);
+
+
+  const handleSubmit = async (text) => {
+    await createComment({ variables: { input: { postId, text } } });
+    // optional: refetchQueries or cache.modify to refresh the list
+  };
+
+
+  // render form UI...
+}

@@ -1,0 +1,28 @@
+// View: ProductScreen.tsx
+const ProductScreen = () => {
+  const { products, isLoading } = useProductList();
+
+
+  return isLoading ? <Loading /> : <ProductList data={products} />;
+};
+
+
+// State: useProductList.ts
+export function useProductList() {
+  const [products, setProducts] = useState([]);
+  const [isLoading, setLoading] = useState(true);
+
+
+  useEffect(() => {
+    fetchProducts().then(setProducts).finally(() => setLoading(false));
+  }, []);
+
+
+  return { products, isLoading };
+}
+
+
+// Service: productService.ts
+export function fetchProducts() {
+  return api.get('/products');
+}

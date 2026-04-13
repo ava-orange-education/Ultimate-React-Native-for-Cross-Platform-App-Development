@@ -1,0 +1,5 @@
+git-crypt init
+git-crypt add-gpg-user --trusted ${GPG_KEY_ID}
+git-crypt lock
+git add myapp.keystore
+git commit -m "Add encrypted keystore"

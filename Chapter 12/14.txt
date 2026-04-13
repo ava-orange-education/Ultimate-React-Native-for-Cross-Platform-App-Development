@@ -1,0 +1,20 @@
+import React from 'react';
+import { Text, View } from 'react-native';
+import I18n from '../i18n/i18n';
+
+
+interface HomeProps {
+  userName: string;
+  notificationCount: number;
+}
+
+
+export default function Home({ userName, notificationCount }: HomeProps) {
+  return (
+    <View>
+      <Text>{I18n.t('home.title')}</Text>
+      <Text>{I18n.t('home.greeting', { name: userName })}</Text>
+      <Text>{I18n.t('home.notifications', { count: notificationCount })}</Text>
+    </View>
+  );
+}

@@ -1,0 +1,6 @@
+<Text
+  accessible={true}
+  accessibilityLabel="Welcome message for the user"
+  style={{ fontSize: 18 }}>
+  Welcome to our app!
+</Text>

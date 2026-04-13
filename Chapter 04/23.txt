@@ -1,0 +1,6 @@
+const styles = StyleSheet.create({
+  container: {
+    width: width * 0.9,
+    padding: 16,
+  },
+});

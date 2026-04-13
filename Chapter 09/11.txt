@@ -1,0 +1,4 @@
+import * as util from '../utils/formatDate';
+const spy = jest.spyOn(util, 'formatDate').mockReturnValue('31/12/2024');
+// ...run tests...
+spy.mockRestore();

@@ -1,0 +1,25 @@
+// Example: GraphQL query with Apollo Client
+import { ApolloClient, InMemoryCache, gql } from '@apollo/client';
+
+
+const client = new ApolloClient({
+  uri: 'https://api.example.com/graphql',
+  cache: new InMemoryCache(),
+});
+
+
+async function fetchUsersGraphQL() {
+  const { data } = await client.query({
+    query: gql`
+      query GetUsers {
+        users {
+          id
+          name
+          email
+          profilePicture
+        }
+      }
+    `,
+  });
+  return data.users;
+}

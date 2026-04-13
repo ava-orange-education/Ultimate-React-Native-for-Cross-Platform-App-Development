@@ -1,0 +1,6 @@
+// src/types/globals.d.ts
+declare module 'some-untyped-library' {
+  // define the main APIs here, or use `any` as a placeholder
+  export function doSomething(arg: any): any;
+  export const VERSION: string;
+}

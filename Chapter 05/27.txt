@@ -1,0 +1,11 @@
+function DetailsScreen({ route, navigation }) {
+  const { itemId, otherParam } = route.params;
+
+  return (
+    <View>
+      <Text>Item ID: {itemId}</Text>
+      <Text>Other Parameter: {otherParam}</Text>
+      <Button title="Go Back" onPress={() => navigation.goBack()} />
+    </View>
+  );
+}

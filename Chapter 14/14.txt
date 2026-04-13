@@ -1,0 +1,14 @@
+import * as Sentry from '@sentry/react-native';
+
+
+Sentry.init({
+  dsn: 'your-sentry-dsn-here',
+});
+
+
+// Capture custom errors
+try {
+  // your problematic code
+} catch (error) {
+  Sentry.captureException(error);
+}

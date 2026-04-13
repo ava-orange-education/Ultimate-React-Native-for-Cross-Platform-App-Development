@@ -1,0 +1,11 @@
+MyApp/
+├─ src/
+│  ├─ components/      # generic components (buttons, inputs)
+│  ├─ screens/         # app screens (login, profile, home)
+│  ├─ navigation/      # route and stack configuration
+│  ├─ services/        # API calls and business logic
+│  ├─ types/           # global type declarations and interfaces
+│  ├─ hooks/           # custom hooks
+│  └─ utils/           # utility functions and helpers
+├─ App.tsx
+└─ tsconfig.json

@@ -1,0 +1,19 @@
+import { Camera } from 'expo-camera';
+import { useEffect, useState } from 'react';
+import { Text, View } from 'react-native';
+
+export default function CameraSetup() {
+  const [hasPermission, setHasPermission] = useState(null);
+
+  useEffect(() => {
+    (async () => {
+      const { status } = await Camera.requestPermissionsAsync();
+      setHasPermission(status === 'granted');
+    })();
+  }, []);
+
+  if (hasPermission === null) return <View />;
+  if (hasPermission === false) return <Text>Permission denied</Text>;
+
+  return <View style={{ flex: 1 }} />;
+}

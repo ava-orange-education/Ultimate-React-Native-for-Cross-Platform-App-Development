@@ -1,0 +1,16 @@
+<Text style={styles.title}>Welcome to the app!</Text>
+<Text style={styles.subtitle}>Explore the features below!</Text>
+
+
+const styles = StyleSheet.create({
+  title: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#333',
+    marginBottom: 10,
+  },
+  subtitle: {
+    fontSize: 16,
+    color: '#666',
+  },
+});

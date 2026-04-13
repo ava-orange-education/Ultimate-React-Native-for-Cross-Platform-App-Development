@@ -1,0 +1,30 @@
+import React from 'react';
+import { Text, View } from 'react-native';
+import { useIntl } from 'react-intl';
+
+
+export default function DateExample() {
+  const intl = useIntl();
+  const currentDate = new Date();
+
+
+  return (
+    <View>
+      <Text>
+        {intl.formatDate(currentDate, {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+        })}
+      </Text>
+      <Text>
+        {intl.formatDate(currentDate, {
+          weekday: 'long',
+          year: 'numeric',
+          month: 'short',
+          day: '2-digit',
+        })}
+      </Text>
+    </View>
+  );
+}

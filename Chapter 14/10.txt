@@ -1,0 +1,2 @@
+- Fixed Android-specific crash on camera launch
+- Improved scroll performance on iOS devices

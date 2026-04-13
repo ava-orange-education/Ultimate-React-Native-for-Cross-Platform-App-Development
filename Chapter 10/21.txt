@@ -1,0 +1,4 @@
+const MyComponent = ({ title }) => {
+  console.log('MyComponent rendered');
+  return <Text>{title}</Text>;
+};

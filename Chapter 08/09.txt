@@ -1,0 +1,9 @@
+<Camera
+  ref={cameraRef}
+  style={{ flex: 1 }}
+  flashMode={Camera.Constants.FlashMode.auto}    // auto, on, off
+  zoom={0.5}                                     // from 0 to 1
+  focusDepth={0.3}                               // from 0 to 1
+>
+  {/* ... */}
+</Camera>

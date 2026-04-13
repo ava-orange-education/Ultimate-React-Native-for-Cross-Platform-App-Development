@@ -1,0 +1,28 @@
+// languageStore.ts
+import { create } from 'zustand';
+import I18n from './i18n/i18n';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+
+interface LanguageState {
+  locale: string;
+  setLocale: (locale: string) => void;
+  loadStoredLocale: () => void;
+}
+
+
+export const useLanguageStore = create<LanguageState>((set) => ({
+  locale: I18n.locale,
+  setLocale: async (locale: string) => {
+    I18n.locale = locale;
+    set({ locale });
+    await AsyncStorage.setItem('@app_locale', locale);
+  },
+  loadStoredLocale: async () => {
+    const storedLocale = await AsyncStorage.getItem('@app_locale');
+    if (storedLocale) {
+      I18n.locale = storedLocale;
+      set({ locale: storedLocale });
+    }
+  },
+}));

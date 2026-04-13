@@ -1,0 +1,6 @@
+// ThemeContext provides a palette and a toggleTheme() function
+<ThemeProvider>
+  <Provider store={store}>
+    <App />
+  </Provider>
+</ThemeProvider>

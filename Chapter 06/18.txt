@@ -1,0 +1,39 @@
+// __tests__/fetchPostsThunk.test.ts
+import { fetchPosts } from '../features/posts/postsSlice';
+import * as slice from '../features/posts/postsSlice';
+
+
+describe('fetchPosts thunk', () => {
+  it('dispatches start and success actions on successful fetch', async () => {
+    const fakePosts = [{ id: 1, title: 'Hello', body: 'World' }];
+    global.fetch = jest.fn().mockResolvedValue({
+      json: () => Promise.resolve(fakePosts)
+    });
+
+
+    const dispatch = jest.fn();
+    const getState = jest.fn();
+
+
+    await fetchPosts()(dispatch, getState, undefined);
+
+
+    expect(dispatch).toHaveBeenNthCalledWith(1, slice.fetchStart());
+    expect(dispatch).toHaveBeenNthCalledWith(2, slice.fetchSuccess(fakePosts));
+  });
+
+
+  it('dispatches failure action on fetch error', async () => {
+    global.fetch = jest.fn().mockRejectedValue(new Error('Network error'));
+
+
+    const dispatch = jest.fn();
+    const getState = jest.fn();
+
+
+    await fetchPosts()(dispatch, getState, undefined);
+
+
+    expect(dispatch).toHaveBeenLastCalledWith(slice.fetchFailure());
+  });
+});

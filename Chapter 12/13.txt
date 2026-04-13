@@ -1,0 +1,11 @@
+{
+  "home": {
+    "title": "Página inicial",
+    "greeting": "Olá, {{name}}!",
+    "notifications": {
+      "zero": "Você não possui notificações",
+      "one": "Você possui {{count}} notificação",
+      "other": "Você possui {{count}} notificações"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+<View>
+  <TextInput
+    placeholder="E-mail"
+    keyboardType="email-address"
+    autoCapitalize="none"
+    style={styles.input}
+  />
+  <TextInput
+    placeholder="Senha"
+    secureTextEntry={true}
+    style={styles.input}
+  />
+</View>

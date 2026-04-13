@@ -1,0 +1,15 @@
+interface ListProps<T> {
+  items: T[];
+  renderItem: (item: T) => React.ReactNode;
+}
+
+
+export function List<T>({ items, renderItem }: ListProps<T>) {
+  return (
+    <View>
+      {items.map((item, idx) => (
+        <View key={idx}>{renderItem(item)}</View>
+      ))}
+    </View>
+  );
+}

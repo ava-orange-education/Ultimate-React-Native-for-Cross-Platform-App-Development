@@ -1,0 +1,4 @@
+// utils/formatDate.ts
+export function formatDate(date: Date): string {
+  // complicated logic...
+}

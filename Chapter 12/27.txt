@@ -1,0 +1,15 @@
+import React from 'react';
+import { TouchableOpacity, Text } from 'react-native';
+
+
+export default function CustomButton() {
+  return (
+    <TouchableOpacity
+      accessible={true}
+      accessibilityLabel="Add item to cart"
+      accessibilityRole="button"
+    >
+      <Text>Add</Text>
+    </TouchableOpacity>
+  );
+}

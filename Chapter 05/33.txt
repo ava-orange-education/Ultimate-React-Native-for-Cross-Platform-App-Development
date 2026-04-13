@@ -1,0 +1,29 @@
+import { NavigationContainer } from '@react-navigation/native';
+
+const linking = {
+  prefixes: ['myapp://', 'https://myapp.com'],
+  config: {
+    screens: {
+      HomeTab: {
+        screens: {
+          HomeMain: 'home',
+          Details: 'details/:id',
+        },
+      },
+      SettingsTab: {
+        screens: {
+          SettingsMain: 'settings',
+          Profile: 'profile',
+        },
+      },
+    },
+  },
+};
+
+export default function App() {
+  return (
+    <NavigationContainer linking={linking}>
+      {/* your navigators here */}
+    </NavigationContainer>
+  );
+}

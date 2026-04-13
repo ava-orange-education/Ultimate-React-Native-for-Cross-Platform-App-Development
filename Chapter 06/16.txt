@@ -1,0 +1,21 @@
+// __tests__/todosSlice.test.ts
+import todosReducer, { addTodo, toggleTodo, Todo } from '../features/todos/todosSlice';
+
+
+describe('todos reducer', () => {
+  const initialState: Todo[] = [];
+
+
+  it('should handle addTodo', () => {
+    const newTodo: Todo = { id: '1', text: 'Write tests', completed: false };
+    const nextState = todosReducer(initialState, addTodo(newTodo));
+    expect(nextState).toEqual([newTodo]);
+  });
+
+
+  it('should handle toggleTodo', () => {
+    const state: Todo[] = [{ id: '1', text: 'Write tests', completed: false }];
+    const nextState = todosReducer(state, toggleTodo('1'));
+    expect(nextState[0].completed).toBe(true);
+  });
+});

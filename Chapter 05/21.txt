@@ -1,0 +1,16 @@
+const HomeStack = createNativeStackNavigator();
+
+function HomeStackScreen() {
+  return (
+    <HomeStack.Navigator>
+      <HomeStack.Screen name="HomeMain" component={HomeScreen} />
+      <HomeStack.Screen name="Details" component={DetailsScreen} />
+    </HomeStack.Navigator>
+  );
+}
+
+<Tab.Navigator initialRouteName="Home">
+  <Tab.Screen name="Home" component={HomeStackScreen} />
+  <Tab.Screen name="Profile" component={ProfileScreen} />
+  <Tab.Screen name="Settings" component={SettingsScreen} />
+</Tab.Navigator>

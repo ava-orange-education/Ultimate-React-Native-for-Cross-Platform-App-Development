@@ -1,0 +1,21 @@
+import React from 'react';
+import { Text, View } from 'react-native';
+import { useIntl } from 'react-intl';
+
+
+export default function NumberExample() {
+  const intl = useIntl();
+  const value = 1234567.89;
+
+
+  return (
+    <View>
+      <Text>
+        {intl.formatNumber(value)}
+      </Text>
+      <Text>
+        {intl.formatNumber(value, { style: 'unit', unit: 'kilometer-per-hour' })}
+      </Text>
+    </View>
+  );
+}

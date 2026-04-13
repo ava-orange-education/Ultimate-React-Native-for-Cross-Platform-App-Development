@@ -1,0 +1,11 @@
+function TodoList() {
+  const dispatch = useDispatch();
+  const onToggle = useCallback(
+    (id: string) => dispatch(toggleTodo(id)),
+    [dispatch]
+  );
+  // …
+  return items.map((todo) => (
+    <TodoItem key={todo.id} todo={todo} onToggle={onToggle} />
+  ));
+}

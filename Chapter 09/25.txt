@@ -1,0 +1,7 @@
+platform :ios, '11.0'
+target 'YourApp' do
+  use_frameworks!
+  pod 'Firebase/Core'
+  pod 'Firebase/Crashlytics'
+  pod 'Firebase/Analytics'
+end

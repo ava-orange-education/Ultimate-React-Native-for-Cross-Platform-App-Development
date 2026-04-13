@@ -1,0 +1,7 @@
+/**
+ * Returns all available products from the API.
+ * @returns {Promise<Product[]>} A list of products with id, title, and price.
+ */
+export async function fetchProducts(): Promise<Product[]> {
+  // ...
+}

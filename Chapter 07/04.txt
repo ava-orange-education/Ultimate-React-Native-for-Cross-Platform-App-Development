@@ -1,0 +1,34 @@
+import { useQuery, gql } from '@apollo/client';
+
+
+const GET_POSTS = gql`
+  query GetPosts {
+    posts {
+      id
+      title
+      author { id name }
+    }
+  }
+`;
+
+
+function PostsList() {
+  const { data, loading, error, refetch } = useQuery(GET_POSTS, {
+    fetchPolicy: 'cache-and-network',
+  });
+
+
+  if (loading) return <Text>Loading posts...</Text>;
+  if (error)   return <Text>Error loading posts.</Text>;
+
+
+  return (
+    <FlatList
+      data={data.posts}
+      keyExtractor={item => item.id}
+      renderItem={({ item }) => (
+        <Text>{item.title} by {item.author.name}</Text>
+      )}
+    />
+  );
+}

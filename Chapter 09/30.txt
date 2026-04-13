@@ -1,0 +1,7 @@
+try {
+  // Code that may throw
+  dangerousOperation();
+} catch (error) {
+  // Mark as non-fatal
+  crashlytics().recordError(error);
+}

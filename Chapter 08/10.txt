@@ -1,0 +1,24 @@
+import { Node, Shaders, GLSL } from 'gl-react';
+
+const shaders = Shaders.create({
+  Sepia: {
+    frag: GLSL`
+      precision highp float;
+      varying vec2 uv;
+      uniform sampler2D camera;
+      void main () {
+        vec4 c = texture2D(camera, uv);
+        float r = c.r * .393 + c.g * .769 + c.b * .189;
+        float g = c.r * .349 + c.g * .686 + c.b * .168;
+        float b = c.r * .272 + c.g * .534 + c.b * .131;
+        gl_FragColor = vec4(r, g, b, 1.0);
+      }
+    `
+  }
+});
+
+export default function SepiaCamera() {
+  return (
+    <Node shader={shaders.Sepia} uniforms={{ camera: /* reference to Camera texture */ }} />
+  );
+}

@@ -1,0 +1,7 @@
+- name: Check minimum coverage
+  run: |
+    COVERAGE=$(npx coverage-summary | grep lines | awk '{print $2}' | sed 's/%//')
+    if [ "$COVERAGE" -lt 80 ]; then
+      echo "Coverage below 80% ($COVERAGE%)"
+      exit 1
+    fi

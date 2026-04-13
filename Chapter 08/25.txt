@@ -1,0 +1,12 @@
+import { check, request, PERMISSIONS, RESULTS } from 'react-native-permissions';
+
+async function ensureCameraPermission() {
+  const status = await check(PERMISSIONS.IOS.CAMERA);
+  if (status === RESULTS.GRANTED) return true;
+  if (status === RESULTS.DENIED) {
+    const newStatus = await request(PERMISSIONS.IOS.CAMERA);
+    return newStatus === RESULTS.GRANTED;
+  }
+  // RESULTS.BLOCKED or others: guide user to open settings
+  return false;
+}

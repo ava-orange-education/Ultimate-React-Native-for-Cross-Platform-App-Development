@@ -1,0 +1,34 @@
+// __tests__/TodoList.test.tsx
+import React from 'react';
+import { render, screen, fireEvent } from '@testing-library/react-native';
+import { Provider } from 'react-redux';
+import configureStore from 'redux-mock-store';
+import thunk from 'redux-thunk';
+import TodoList from '../features/todos/TodoList';
+
+
+const middlewares = [thunk];
+const mockStore = configureStore(middlewares);
+
+
+describe('<TodoList />', () => {
+  it('renders todos from store and dispatches toggle action', () => {
+    const initialState = {
+      todos: [{ id: '1', text: 'Test Redux', completed: false }]
+    };
+    const store = mockStore(initialState);
+
+
+    render(
+      <Provider store={store}>
+        <TodoList />
+      </Provider>
+    );
+
+
+    expect(screen.getByText('Test Redux')).toBeTruthy();
+    fireEvent.press(screen.getByText('Toggle')); // assuming button label
+    const actions = store.getActions();
+    expect(actions[0]).toEqual({ type: 'todos/toggleTodo', payload: '1' });
+  });
+});

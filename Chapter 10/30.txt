@@ -1,0 +1,1 @@
+const debouncedFn = useMemo(() => debounce(fn, 300), []);

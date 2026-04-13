@@ -1,0 +1,21 @@
+android {
+  ...
+  signingConfigs {
+    release {
+      storeFile file('my-release-key.keystore')
+      storePassword 'yourStorePassword'
+      keyAlias 'yourKeyAlias'
+      keyPassword 'yourKeyPassword'
+    }
+  }
+
+
+  buildTypes {
+    release {
+      signingConfig signingConfigs.release
+      minifyEnabled true
+      shrinkResources true
+      proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+    }
+  }
+}

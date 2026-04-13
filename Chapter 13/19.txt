@@ -1,0 +1,7 @@
+keytool -genkeypair \
+  -v \
+  -keystore myapp.keystore \
+  -alias myapp_alias \
+  -keyalg RSA \
+  -keysize 2048 \
+  -validity 10000

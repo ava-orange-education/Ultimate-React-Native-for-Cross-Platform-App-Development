@@ -1,0 +1,4 @@
+fetchMock.mockResponseOnce(
+  () => new Promise(res => setTimeout(() => res({ body: '{}' }), 100)),
+  { status: 200 }
+);

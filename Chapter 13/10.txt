@@ -1,0 +1,6 @@
+cd ios
+fastlane init
+
+
+cd ../android
+fastlane init

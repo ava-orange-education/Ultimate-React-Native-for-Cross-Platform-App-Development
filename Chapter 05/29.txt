@@ -1,0 +1,12 @@
+import { useRoute } from '@react-navigation/native';
+
+function DetailsScreen() {
+  const route = useRoute();
+  const { itemId } = route.params;
+
+  return (
+    <View>
+      <Text>Item ID: {itemId}</Text>
+    </View>
+  );
+}
